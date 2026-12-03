@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   View,
   Text,
@@ -6,11 +6,12 @@ import {
   TouchableOpacity,
   ScrollView,
   Modal,
-  SafeAreaView,
   StatusBar,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import Svg, { Circle, Rect, Path, Defs, ClipPath, G, Text as SvgText } from 'react-native-svg';
+import { fetchEconomicCalendar } from '../services/fmpService';
 
 export interface CalendarEventItem {
   id: string;
@@ -324,8 +325,50 @@ export const EconomicCalendarModal: React.FC<EconomicCalendarModalProps> = ({
 }) => {
   const [selectedCountryFilter, setSelectedCountryFilter] = useState<string>('ALL');
   const [selectedImpactFilter, setSelectedImpactFilter] = useState<number | 'ALL'>('ALL');
+  const [fmpEvents, setFmpEvents] = useState<CalendarEventItem[]>([]);
 
-  const filteredList = CALENDAR_EVENTS_DATA.filter(item => {
+  useEffect(() => {
+    let isMounted = true;
+    if (visible) {
+      fetchEconomicCalendar()
+        .then(events => {
+          if (!isMounted || !events || events.length === 0) return;
+          const mapped: CalendarEventItem[] = events.slice(0, 30).map((ev, idx) => {
+            const impactBars = ev.impact === 'High' ? 3 : ev.impact === 'Medium' ? 2 : 1;
+            const timeStr = ev.date && ev.date.includes(' ') ? ev.date.split(' ')[1].substring(0, 5) : '12:00';
+            const unit = ev.unit ? ` ${ev.unit}` : '';
+
+            return {
+              id: `fmp-cal-${idx}`,
+              title: ev.event,
+              country: ev.country || 'US',
+              countryName: ev.country || ev.currency || 'Global',
+              flagType: ev.country || 'US',
+              impactBars,
+              timing: `${timeStr} – Live Schedule`,
+              day: 'TODAY',
+              actual: ev.actual !== null ? `${ev.actual}${unit}` : 'Pending',
+              forecast: ev.estimate !== null ? `${ev.estimate}${unit}` : '-',
+              previous: ev.previous !== null ? `${ev.previous}${unit}` : '-',
+              description: `${ev.event} economic announcement for ${ev.country} denominated in ${ev.currency}.`,
+              relatedMarkets: [ev.currency ? `${ev.currency}/USD` : 'EUR/USD'],
+            };
+          });
+
+          setFmpEvents(mapped);
+        })
+        .catch(err => {
+          console.warn('[EconomicCalendar] Error fetching FMP calendar:', err);
+        });
+    }
+    return () => {
+      isMounted = false;
+    };
+  }, [visible]);
+
+  const allEvents = fmpEvents.length > 0 ? [...fmpEvents, ...CALENDAR_EVENTS_DATA] : CALENDAR_EVENTS_DATA;
+
+  const filteredList = allEvents.filter(item => {
     if (selectedCountryFilter !== 'ALL' && item.country !== selectedCountryFilter) {
       return false;
     }
@@ -345,7 +388,7 @@ export const EconomicCalendarModal: React.FC<EconomicCalendarModalProps> = ({
   return (
     <Modal visible={visible} animationType="slide" transparent={false} onRequestClose={onClose}>
       <SafeAreaView style={styles.safeArea}>
-        <StatusBar barStyle="dark-content" backgroundColor="#FAFBFC" />
+        <StatusBar barStyle="dark-content" />
 
         {/* Top Header */}
         <View style={styles.headerRow}>

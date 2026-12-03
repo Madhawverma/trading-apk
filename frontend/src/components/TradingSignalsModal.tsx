@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import {
   View,
   Text,
@@ -6,10 +6,11 @@ import {
   TouchableOpacity,
   ScrollView,
   Modal,
-  SafeAreaView,
   StatusBar,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
+import { useTrading } from '../context/TradingContext';
 
 export interface TradingSignalItem {
   id: string;
@@ -247,12 +248,55 @@ export const TradingSignalsModal: React.FC<TradingSignalsModalProps> = ({
   onClose,
   onSelectSignal,
 }) => {
+  const { symbols } = useTrading();
   const [activeTab, setActiveTab] = useState<'Favorites' | 'All'>('Favorites');
+
+  const liveSignals: TradingSignalItem[] = useMemo(() => {
+    if (!symbols || symbols.length === 0) return ALL_SIGNALS_DATA;
+
+    const dynamic = symbols.slice(0, 8).map((sym, idx) => {
+      const isUp = sym.changePercent >= 0;
+      const pivot = Number(((sym.high24h + sym.low24h + sym.bid) / 3).toFixed(sym.digits));
+      const tp1 = Number((isUp ? sym.bid * 1.008 : sym.bid * 0.992).toFixed(sym.digits));
+      const tp2 = Number((isUp ? sym.bid * 1.015 : sym.bid * 0.985).toFixed(sym.digits));
+      const sl = Number((isUp ? sym.bid * 0.994 : sym.bid * 1.006).toFixed(sym.digits));
+
+      return {
+        id: `live-sig-${sym.id}`,
+        instrument: sym.name.split('/')[0] || sym.id,
+        isUp,
+        time: 'Live',
+        headline: isUp
+          ? `${sym.name} Intraday: Bullish momentum above ${sym.low24h.toFixed(sym.digits)}`
+          : `${sym.name} Intraday: Bearish drift below ${sym.high24h.toFixed(sym.digits)}`,
+        description: isUp
+          ? `Our preference: upside prevails as long as ${pivot} is support.`
+          : `Our preference: downside prevails as long as ${pivot} is resistance.`,
+        isFavorite: idx < 4,
+        timeframe: '30 MIN',
+        pivot,
+        tp1,
+        tp2,
+        sl,
+        preference: isUp
+          ? `Long positions above ${pivot} with targets at ${tp1} & ${tp2}.`
+          : `Short positions below ${pivot} with targets at ${tp1} & ${tp2}.`,
+        alternative: isUp
+          ? `Below ${pivot} look for pullback toward ${sl}.`
+          : `Above ${pivot} look for recovery toward ${sl}.`,
+        commentary: isUp
+          ? `RSI indicators reflect upward momentum. Price maintains support above 20-period moving average on lower timeframes.`
+          : `RSI shows oversold pressure with downward drift. Capped below descending intraday trendline.`,
+      };
+    });
+
+    return [...dynamic, ...ALL_SIGNALS_DATA];
+  }, [symbols]);
 
   const displayedSignals =
     activeTab === 'Favorites'
-      ? ALL_SIGNALS_DATA.filter(s => s.isFavorite)
-      : ALL_SIGNALS_DATA;
+      ? liveSignals.filter(s => s.isFavorite)
+      : liveSignals;
 
   const handleSignalClick = (signal: TradingSignalItem) => {
     onClose();
@@ -262,7 +306,7 @@ export const TradingSignalsModal: React.FC<TradingSignalsModalProps> = ({
   return (
     <Modal visible={visible} animationType="slide" transparent={false} onRequestClose={onClose}>
       <SafeAreaView style={styles.safeArea}>
-        <StatusBar barStyle="dark-content" backgroundColor="#FFFFFF" />
+        <StatusBar barStyle="dark-content" />
 
         {/* Top Header */}
         <View style={styles.headerRow}>

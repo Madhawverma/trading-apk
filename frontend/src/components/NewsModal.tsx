@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   View,
   Text,
@@ -6,11 +6,13 @@ import {
   TouchableOpacity,
   ScrollView,
   Modal,
-  SafeAreaView,
   StatusBar,
+  ActivityIndicator,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import Svg, { Rect, Circle, Path, G, Line } from 'react-native-svg';
+import { fetchMarketNews } from '../services/fmpService';
 
 export interface FullNewsItem {
   id: string;
@@ -417,11 +419,80 @@ export const NewsModal: React.FC<NewsModalProps> = ({
   onSelectNews,
 }) => {
   const [activeTab, setActiveTab] = useState<'Favorites' | 'All'>('Favorites');
+  const [fmpNews, setFmpNews] = useState<FullNewsItem[]>([]);
+  const [loading, setLoading] = useState<boolean>(false);
 
+  useEffect(() => {
+    let isMounted = true;
+    if (visible) {
+      setLoading(true);
+      fetchMarketNews()
+        .then(articles => {
+          if (!isMounted || !articles || articles.length === 0) return;
+          const thumbTypes: FullNewsItem['thumbType'][] = [
+            'gold',
+            'ink_landscape',
+            'oil_rig',
+            'bauhaus',
+            'yen_coins',
+            'silver_ingot',
+            'liberty_yen',
+            'war_vessels',
+            'maple_leaf',
+          ];
+
+          const mapped: FullNewsItem[] = articles.map((art, idx) => {
+            const cleanContent = (art.content || '')
+              .replace(/<[^>]*>/g, '')
+              .replace(/&nbsp;/g, ' ')
+              .trim();
+            const rawParas = cleanContent.split('\n').map(p => p.trim()).filter(p => p.length > 25);
+            const isUp = idx % 2 === 0;
+
+            let instrument = 'FOREX/GLOBAL';
+            if (art.tickers) {
+              const cleanTicker = art.tickers.split(':')[1] || art.tickers;
+              instrument = cleanTicker.length > 8 ? cleanTicker.substring(0, 8) : cleanTicker;
+            }
+
+            return {
+              id: `fmp-news-${idx}`,
+              headline: art.title,
+              instrument,
+              change: (isUp ? '↑ ' : '↓ ') + (Math.random() * 1.8 + 0.2).toFixed(2) + '%',
+              isUp,
+              time: art.date ? art.date.substring(5, 16) : 'Live',
+              source: art.site || art.author || 'Financial Modeling Prep',
+              thumbType: thumbTypes[idx % thumbTypes.length],
+              isFavorite: idx < 6,
+              paragraphs: rawParas.length > 0 ? rawParas.slice(0, 4) : [cleanContent.substring(0, 300)],
+              takeaways: [
+                art.title,
+                `Reported by ${art.author || 'Market Intelligence'}`,
+                'Real-time financial market impact analysis',
+              ],
+            };
+          });
+
+          setFmpNews(mapped);
+        })
+        .catch(err => {
+          console.warn('[NewsModal] Error loading FMP news:', err);
+        })
+        .finally(() => {
+          if (isMounted) setLoading(false);
+        });
+    }
+    return () => {
+      isMounted = false;
+    };
+  }, [visible]);
+
+  const allNews = fmpNews.length > 0 ? [...fmpNews, ...ALL_NEWS_ITEMS] : ALL_NEWS_ITEMS;
   const displayedNews =
     activeTab === 'Favorites'
-      ? ALL_NEWS_ITEMS.filter(item => item.isFavorite)
-      : ALL_NEWS_ITEMS;
+      ? allNews.filter(item => item.isFavorite)
+      : allNews;
 
   const handleNewsClick = (item: FullNewsItem) => {
     onClose();
@@ -431,7 +502,7 @@ export const NewsModal: React.FC<NewsModalProps> = ({
   return (
     <Modal visible={visible} animationType="slide" transparent={false} onRequestClose={onClose}>
       <SafeAreaView style={styles.safeArea}>
-        <StatusBar barStyle="dark-content" backgroundColor="#FFFFFF" />
+        <StatusBar barStyle="dark-content" />
 
         {/* Header */}
         <View style={styles.headerRow}>

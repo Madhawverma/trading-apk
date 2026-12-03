@@ -1,0 +1,620 @@
+{
+  "user": {
+    "id": "usr_exness_01",
+    "email": "trader@exness.com",
+    "fullName": "Exness Premier Trader",
+    "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200",
+    "country": "United Kingdom",
+    "phone": "+44 20 7946 0912",
+    "isVerified": true,
+    "verificationLevel": "Fully Verified · Exness Pro",
+    "partnerCode": "EX-928410",
+    "joinedDate": "2024-01-15",
+    "tier": "Pro",
+    "currency": "USD"
+  },
+  "activeAccountId": "92841042",
+  "accounts": [
+    {
+      "accountNumber": "92841042",
+      "server": "Exness-Standard",
+      "type": "Demo",
+      "currency": "USD",
+      "balance": 10000,
+      "equity": 10062.9,
+      "margin": 24.49,
+      "freeMargin": 10038.41,
+      "marginLevel": 41089.83,
+      "leverage": "1:2000",
+      "isHedging": true,
+      "executionType": "Market Execution"
+    },
+    {
+      "accountNumber": "73491823",
+      "server": "Exness-Real15",
+      "type": "Real",
+      "currency": "USD",
+      "balance": 2450,
+      "equity": 2450,
+      "margin": 0,
+      "freeMargin": 2450,
+      "marginLevel": 0,
+      "leverage": "1:2000",
+      "isHedging": true,
+      "executionType": "Market Execution"
+    }
+  ],
+  "symbols": [
+    {
+      "id": "EURUSD",
+      "name": "EUR/USD",
+      "fullName": "Euro vs US Dollar",
+      "category": "Forex",
+      "bid": 1.08452,
+      "ask": 1.0846,
+      "spread": 0.8,
+      "changePercent": -0.32,
+      "high24h": 1.0891,
+      "low24h": 1.0831,
+      "digits": 5,
+      "sparkline": [
+        1.088,
+        1.087,
+        1.085,
+        1.086,
+        1.08452
+      ],
+      "contractSize": 100000
+    },
+    {
+      "id": "GBPUSD",
+      "name": "GBP/USD",
+      "fullName": "Great Britain Pound vs USD",
+      "category": "Forex",
+      "bid": 1.2984,
+      "ask": 1.29851,
+      "spread": 1.1,
+      "changePercent": 0.15,
+      "high24h": 1.3021,
+      "low24h": 1.2965,
+      "digits": 5,
+      "sparkline": [
+        1.297,
+        1.298,
+        1.3,
+        1.2975,
+        1.2984
+      ],
+      "contractSize": 100000
+    },
+    {
+      "id": "USDJPY",
+      "name": "USD/JPY",
+      "fullName": "US Dollar vs Japanese Yen",
+      "category": "Forex",
+      "bid": 152.42,
+      "ask": 152.432,
+      "spread": 1.2,
+      "changePercent": 0.42,
+      "high24h": 153.1,
+      "low24h": 151.8,
+      "digits": 3,
+      "sparkline": [
+        151.9,
+        152.1,
+        152,
+        152.5,
+        152.42
+      ],
+      "contractSize": 100000
+    },
+    {
+      "id": "AUDUSD",
+      "name": "AUD/USD",
+      "fullName": "Australian Dollar vs USD",
+      "category": "Forex",
+      "bid": 0.6542,
+      "ask": 0.6543,
+      "spread": 1,
+      "changePercent": -0.21,
+      "high24h": 0.6575,
+      "low24h": 0.6531,
+      "digits": 5,
+      "sparkline": [
+        0.656,
+        0.655,
+        0.6538,
+        0.6542
+      ],
+      "contractSize": 100000
+    },
+    {
+      "id": "USDCAD",
+      "name": "USD/CAD",
+      "fullName": "US Dollar vs Canadian Dollar",
+      "category": "Forex",
+      "bid": 1.3854,
+      "ask": 1.38552,
+      "spread": 1.2,
+      "changePercent": 0.28,
+      "high24h": 1.389,
+      "low24h": 1.3835,
+      "digits": 5,
+      "sparkline": [
+        1.383,
+        1.384,
+        1.385,
+        1.3854
+      ],
+      "contractSize": 100000
+    },
+    {
+      "id": "USDCHF",
+      "name": "USD/CHF",
+      "fullName": "US Dollar vs Swiss Franc",
+      "category": "Forex",
+      "bid": 0.8665,
+      "ask": 0.86662,
+      "spread": 1.2,
+      "changePercent": 0.12,
+      "high24h": 0.869,
+      "low24h": 0.864,
+      "digits": 5,
+      "sparkline": [
+        0.865,
+        0.866,
+        0.8662,
+        0.8665
+      ],
+      "contractSize": 100000
+    },
+    {
+      "id": "NZDUSD",
+      "name": "NZD/USD",
+      "fullName": "New Zealand Dollar vs USD",
+      "category": "Forex",
+      "bid": 0.5982,
+      "ask": 0.59832,
+      "spread": 1.2,
+      "changePercent": -0.45,
+      "high24h": 0.602,
+      "low24h": 0.5975,
+      "digits": 5,
+      "sparkline": [
+        0.601,
+        0.599,
+        0.598,
+        0.5982
+      ],
+      "contractSize": 100000
+    },
+    {
+      "id": "EURGBP",
+      "name": "EUR/GBP",
+      "fullName": "Euro vs British Pound",
+      "category": "Forex",
+      "bid": 0.8352,
+      "ask": 0.83531,
+      "spread": 1.1,
+      "changePercent": -0.18,
+      "high24h": 0.838,
+      "low24h": 0.834,
+      "digits": 5,
+      "sparkline": [
+        0.837,
+        0.836,
+        0.8355,
+        0.8352
+      ],
+      "contractSize": 100000
+    },
+    {
+      "id": "EURJPY",
+      "name": "EUR/JPY",
+      "fullName": "Euro vs Japanese Yen",
+      "category": "Forex",
+      "bid": 165.25,
+      "ask": 165.265,
+      "spread": 1.5,
+      "changePercent": 0.35,
+      "high24h": 165.9,
+      "low24h": 164.7,
+      "digits": 3,
+      "sparkline": [
+        164.8,
+        165,
+        165.1,
+        165.25
+      ],
+      "contractSize": 100000
+    },
+    {
+      "id": "GBPJPY",
+      "name": "GBP/JPY",
+      "fullName": "British Pound vs Japanese Yen",
+      "category": "Forex",
+      "bid": 197.85,
+      "ask": 197.868,
+      "spread": 1.8,
+      "changePercent": 0.52,
+      "high24h": 198.4,
+      "low24h": 197.1,
+      "digits": 3,
+      "sparkline": [
+        197.2,
+        197.5,
+        197.6,
+        197.85
+      ],
+      "contractSize": 100000
+    },
+    {
+      "id": "XAUUSD",
+      "name": "XAU/USD",
+      "fullName": "Gold vs US Dollar",
+      "category": "Metals",
+      "bid": 2735.45,
+      "ask": 2735.62,
+      "spread": 1.7,
+      "changePercent": 1.24,
+      "high24h": 2748.2,
+      "low24h": 2718.5,
+      "digits": 2,
+      "sparkline": [
+        2720,
+        2724,
+        2719,
+        2730,
+        2728,
+        2735.45
+      ],
+      "contractSize": 100
+    },
+    {
+      "id": "XAGEUR",
+      "name": "Silver vs Euro",
+      "fullName": "Silver vs Euro",
+      "category": "Metals",
+      "bid": 49.761,
+      "ask": 49.801,
+      "spread": 0.03,
+      "changePercent": -0.84,
+      "high24h": 50.31,
+      "low24h": 49.62,
+      "digits": 3,
+      "sparkline": [
+        50.15,
+        50.28,
+        49.95,
+        49.82,
+        49.761
+      ],
+      "contractSize": 5000
+    },
+    {
+      "id": "BTCUSD",
+      "name": "BTC/USD",
+      "fullName": "Bitcoin vs US Dollar",
+      "category": "Crypto",
+      "bid": 56069.82,
+      "ask": 56069.96,
+      "spread": 14.5,
+      "changePercent": -7.06,
+      "high24h": 60343.91,
+      "low24h": 55866,
+      "digits": 2,
+      "sparkline": [
+        56063.38,
+        56071.51,
+        56068.2,
+        56069.81,
+        56069.82
+      ],
+      "contractSize": 1
+    },
+    {
+      "id": "ETHUSD",
+      "name": "ETH/USD",
+      "fullName": "Ethereum vs US Dollar",
+      "category": "Crypto",
+      "bid": 1574.63,
+      "ask": 1574.64,
+      "spread": 0.9,
+      "changePercent": -6.71,
+      "high24h": 1688.59,
+      "low24h": 1567.66,
+      "digits": 2,
+      "sparkline": [
+        1574.67,
+        1574.63,
+        1574.62,
+        1574.63
+      ],
+      "contractSize": 1
+    },
+    {
+      "id": "SOLUSD",
+      "name": "SOL/USD",
+      "fullName": "Solana vs US Dollar",
+      "category": "Crypto",
+      "bid": 66.91,
+      "ask": 66.91,
+      "spread": 0.15,
+      "changePercent": -8.68,
+      "high24h": 73.29,
+      "low24h": 66.2,
+      "digits": 2,
+      "sparkline": [
+        66.9,
+        66.9,
+        66.91,
+        66.91
+      ],
+      "contractSize": 1
+    },
+    {
+      "id": "USOIL",
+      "name": "USOIL",
+      "fullName": "Crude Oil WTI",
+      "category": "Metals",
+      "bid": 71.85,
+      "ask": 71.89,
+      "spread": 4,
+      "changePercent": -1.05,
+      "high24h": 73.1,
+      "low24h": 71.2,
+      "digits": 2,
+      "sparkline": [
+        73,
+        72.5,
+        72.8,
+        72.1,
+        71.85
+      ],
+      "contractSize": 1000
+    },
+    {
+      "id": "USTEC",
+      "name": "USTEC (NAS100)",
+      "fullName": "US Tech 100 Index",
+      "category": "Indices",
+      "bid": 20385.2,
+      "ask": 20387,
+      "spread": 1.8,
+      "changePercent": 0.88,
+      "high24h": 20450,
+      "low24h": 20210,
+      "digits": 2,
+      "sparkline": [
+        20250,
+        20300,
+        20280,
+        20360,
+        20385.2
+      ],
+      "contractSize": 1
+    }
+  ],
+  "positions": [
+    {
+      "id": "pos-101",
+      "accountId": "92841042",
+      "symbolId": "EURUSD",
+      "symbolName": "EUR/USD",
+      "type": "BUY",
+      "lots": 0.2,
+      "openPrice": 1.0841,
+      "currentPrice": 1.08452,
+      "sl": 1.08,
+      "tp": 1.092,
+      "pnl": 8.4,
+      "openTime": "13:06:21"
+    },
+    {
+      "id": "pos-102",
+      "accountId": "92841042",
+      "symbolId": "XAUUSD",
+      "symbolName": "XAU/USD",
+      "type": "BUY",
+      "lots": 0.1,
+      "openPrice": 2730,
+      "currentPrice": 2735.45,
+      "sl": 2715,
+      "tp": 2750,
+      "pnl": 54.5,
+      "openTime": "10:06:23"
+    }
+  ],
+  "closedOrders": [
+    {
+      "id": "pos-099",
+      "accountId": "92841042",
+      "symbolId": "EURUSD",
+      "symbolName": "EUR/USD",
+      "type": "BUY",
+      "lots": 0.5,
+      "openPrice": 1.0821,
+      "currentPrice": 1.0841,
+      "closePrice": 1.0841,
+      "sl": 1.078,
+      "tp": 1.085,
+      "pnl": 100,
+      "openTime": "09:12:00",
+      "closeTime": "10:45:12"
+    },
+    {
+      "id": "pos-098",
+      "accountId": "92841042",
+      "symbolId": "BTCUSD",
+      "symbolName": "BTC/USD",
+      "type": "BUY",
+      "lots": 0.05,
+      "openPrice": 66200,
+      "currentPrice": 67150,
+      "closePrice": 67150,
+      "sl": 65000,
+      "tp": 68000,
+      "pnl": 47.5,
+      "openTime": "06:30:15",
+      "closeTime": "08:15:20"
+    },
+    {
+      "id": "pos-097",
+      "accountId": "92841042",
+      "symbolId": "GBPUSD",
+      "symbolName": "GBP/USD",
+      "type": "SELL",
+      "lots": 0.3,
+      "openPrice": 1.3015,
+      "currentPrice": 1.2982,
+      "closePrice": 1.2982,
+      "sl": 1.305,
+      "tp": 1.295,
+      "pnl": 99,
+      "openTime": "04:10:00",
+      "closeTime": "05:55:40"
+    }
+  ],
+  "transactions": [
+    {
+      "id": "tx_init_01",
+      "accountId": "92841042",
+      "type": "DEPOSIT",
+      "amount": 10000,
+      "currency": "USD",
+      "method": "Instant UPI / NetBanking",
+      "status": "COMPLETED",
+      "timestamp": "2026-10-21T09:36:23.144Z"
+    },
+    {
+      "id": "tx_init_02",
+      "accountId": "73491823",
+      "type": "DEPOSIT",
+      "amount": 2450,
+      "currency": "USD",
+      "method": "Tether (USDT TRC20)",
+      "status": "COMPLETED",
+      "timestamp": "2026-10-22T09:36:23.151Z"
+    }
+  ],
+  "calendarEvents": [
+    {
+      "id": "ec_1",
+      "title": "US Core PCE Price Index (MoM)",
+      "country": "USD",
+      "flag": "🇺🇸",
+      "impact": "HIGH",
+      "actual": "0.3%",
+      "forecast": "0.3%",
+      "previous": "0.2%",
+      "date": "Today, 18:00"
+    },
+    {
+      "id": "ec_2",
+      "title": "Nonfarm Payrolls (NFP)",
+      "country": "USD",
+      "flag": "🇺🇸",
+      "impact": "HIGH",
+      "actual": "254K",
+      "forecast": "147K",
+      "previous": "159K",
+      "date": "Friday, 18:00"
+    },
+    {
+      "id": "ec_3",
+      "title": "Eurozone Consumer Price Index (CPI)",
+      "country": "EUR",
+      "flag": "🇪🇺",
+      "impact": "MEDIUM",
+      "actual": "1.7%",
+      "forecast": "1.8%",
+      "previous": "2.2%",
+      "date": "Tomorrow, 14:30"
+    },
+    {
+      "id": "ec_4",
+      "title": "BOJ Monetary Policy Statement",
+      "country": "JPY",
+      "flag": "🇯🇵",
+      "impact": "HIGH",
+      "actual": "0.25%",
+      "forecast": "0.25%",
+      "previous": "0.25%",
+      "date": "Thursday, 08:30"
+    }
+  ],
+  "news": [
+    {
+      "id": "nw_1",
+      "headline": "Fed Signals Patience on Rate Cuts as US Inflation Remains Sticky",
+      "instrument": "EUR/USD",
+      "change": "-0.32%",
+      "isUp": false,
+      "time": "24m ago",
+      "source": "Exness Market Intelligence",
+      "paragraphs": [
+        "Federal Reserve policymakers maintained their data-dependent posture regarding further monetary policy easing, noting sustained momentum in labor markets and resilience in core services inflation.",
+        "Market participants have recalibrated expectations for upcoming Federal Open Market Committee meetings, supporting the US Dollar Index across major currency pairs."
+      ],
+      "takeaways": [
+        "Treasury yields tick higher, exerting downward pressure on EUR/USD and Gold.",
+        "Traders focus on upcoming PCE and Non-Farm Payroll prints for definitive rate path trajectory."
+      ]
+    },
+    {
+      "id": "nw_2",
+      "headline": "Gold Surges Near Record Peaks Amid Heightened Safe-Haven Demand",
+      "instrument": "XAU/USD",
+      "change": "+1.24%",
+      "isUp": true,
+      "time": "1h ago",
+      "source": "Global FX Wire",
+      "paragraphs": [
+        "Spot Gold (XAU/USD) pressed past $2,735 per ounce as geopolitical developments and central bank reserve diversification reinforced persistent structural demand.",
+        "Technical resistance levels near $2,750 are closely monitored by institutional desks as open interest expands."
+      ],
+      "takeaways": [
+        "Gold maintains bullish momentum above the $2,718 support zone.",
+        "Target price objective sits at $2,760 in near-term trading horizon."
+      ]
+    }
+  ],
+  "tradingSignals": [
+    {
+      "id": "sig_1",
+      "instrument": "EUR/USD",
+      "title": "EUR/USD Bearish Continuation",
+      "timeframe": "1H",
+      "direction": "Intraday Bearish",
+      "time": "15 mins ago",
+      "pivot": 1.087,
+      "tp1": 1.0825,
+      "tp2": 1.079,
+      "confidence": 85
+    },
+    {
+      "id": "sig_2",
+      "instrument": "XAU/USD",
+      "title": "Gold Breakout Pattern Active",
+      "timeframe": "4H",
+      "direction": "Intraday Bullish",
+      "time": "32 mins ago",
+      "pivot": 2720,
+      "tp1": 2748,
+      "tp2": 2765,
+      "confidence": 92
+    },
+    {
+      "id": "sig_3",
+      "instrument": "BTC/USD",
+      "title": "Bitcoin Ascending Triangle",
+      "timeframe": "1D",
+      "direction": "Intraday Bullish",
+      "time": "1 hour ago",
+      "pivot": 66500,
+      "tp1": 68900,
+      "tp2": 71000,
+      "confidence": 88
+    }
+  ]
+}

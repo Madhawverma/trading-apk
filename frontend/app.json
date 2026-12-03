@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "Exness Trade",
-    "slug": "exness-trade",
+    "name": "YouLite",
+    "slug": "youlite",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -33,6 +33,12 @@
           "backgroundColor": "#000000"
         }
       ]
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "d935584d-51c7-4af4-bc2e-d31ed163aa62"
+      }
+    },
+    "owner": "vickysinghind"
   }
 }

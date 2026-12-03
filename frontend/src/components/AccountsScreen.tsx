@@ -108,7 +108,7 @@ export const AccountsScreen: React.FC<AccountsScreenProps> = ({
         <View style={styles.cardHeaderRow}>
           <View style={styles.accountTitleRow}>
             <Text style={styles.accountStandardText}>Standard</Text>
-            <Text style={styles.accountNumberText}> # 478501477</Text>
+            <Text style={styles.accountNumberText}> # {account.accountNumber}</Text>
           </View>
           <TouchableOpacity
             style={styles.settingsBtn}
@@ -262,143 +262,38 @@ export const AccountsScreen: React.FC<AccountsScreenProps> = ({
             showsHorizontalScrollIndicator={false}
             contentContainerStyle={styles.carouselContainer}
           >
-            {/* Card 1: XAU/USD */}
-            {(() => {
-              const xau = symbols.find(s => s.id === 'XAUUSD') || {
-                id: 'XAUUSD',
-                name: 'XAU/USD',
-                fullName: 'Gold vs US Dollar',
-                category: 'Metals' as const,
-                bid: 4088.436,
-                ask: 4088.580,
-                spread: 1.4,
-                changePercent: -0.9,
-                high24h: 4120,
-                low24h: 4050,
-                digits: 3,
-                sparkline: [],
-                contractSize: 100,
-              };
-              return (
-                <TouchableOpacity
-                  style={styles.instrumentCard}
-                  onPress={() => onSelectInstrument(xau)}
-                  activeOpacity={0.8}
+            {symbols.slice(0, 6).map(item => (
+              <TouchableOpacity
+                key={item.id}
+                style={styles.instrumentCard}
+                onPress={() => onSelectInstrument(item)}
+                activeOpacity={0.8}
+              >
+                <Text style={styles.cardSymbolTitle}>{item.name}</Text>
+                <View style={styles.cardIconWrapper}>
+                  <CurrencyIcon symbol={item.id} size={32} />
+                </View>
+                <Text style={styles.cardPriceText}>
+                  {item.bid.toFixed(item.digits || 2)}
+                </Text>
+                <View
+                  style={[
+                    styles.changeBadge,
+                    { backgroundColor: item.changePercent < 0 ? THEME.colors.sellRedBg : THEME.colors.buyGreenBg },
+                  ]}
                 >
-                  <Text style={styles.cardSymbolTitle}>XAU/USD</Text>
-                  <View style={styles.cardIconWrapper}>{renderGoldIcon()}</View>
-                  <Text style={styles.cardPriceText}>{xau.bid.toFixed(3)}</Text>
-                  <View
+                  <Text
                     style={[
-                      styles.changeBadge,
-                      { backgroundColor: xau.changePercent < 0 ? THEME.colors.sellRedBg : THEME.colors.buyGreenBg },
+                      styles.changeBadgeText,
+                      { color: item.changePercent < 0 ? THEME.colors.sellRed : THEME.colors.buyGreen },
                     ]}
                   >
-                    <Text
-                      style={[
-                        styles.changeBadgeText,
-                        { color: xau.changePercent < 0 ? THEME.colors.sellRed : THEME.colors.buyGreen },
-                      ]}
-                    >
-                      {xau.changePercent < 0 ? '↓ ' : '↑ '}
-                      {xau.changePercent.toFixed(2)}%
-                    </Text>
-                  </View>
-                </TouchableOpacity>
-              );
-            })()}
-
-            {/* Card 2: BTC */}
-            {(() => {
-              const btc = symbols.find(s => s.id === 'BTCUSD') || {
-                id: 'BTCUSD',
-                name: 'BTC',
-                fullName: 'Bitcoin',
-                category: 'Crypto' as const,
-                bid: 82729.13,
-                ask: 82740.00,
-                spread: 10,
-                changePercent: -1.55,
-                high24h: 84000,
-                low24h: 81000,
-                digits: 2,
-                sparkline: [],
-                contractSize: 1,
-              };
-              return (
-                <TouchableOpacity
-                  style={styles.instrumentCard}
-                  onPress={() => onSelectInstrument(btc)}
-                  activeOpacity={0.8}
-                >
-                  <Text style={styles.cardSymbolTitle}>BTC</Text>
-                  <View style={styles.cardIconWrapper}>{renderBtcIcon()}</View>
-                  <Text style={styles.cardPriceText}>{btc.bid.toFixed(2)}</Text>
-                  <View
-                    style={[
-                      styles.changeBadge,
-                      { backgroundColor: btc.changePercent < 0 ? THEME.colors.sellRedBg : THEME.colors.buyGreenBg },
-                    ]}
-                  >
-                    <Text
-                      style={[
-                        styles.changeBadgeText,
-                        { color: btc.changePercent < 0 ? THEME.colors.sellRed : THEME.colors.buyGreen },
-                      ]}
-                    >
-                      {btc.changePercent < 0 ? '↓ ' : '↑ '}
-                      {btc.changePercent.toFixed(2)}%
-                    </Text>
-                  </View>
-                </TouchableOpacity>
-              );
-            })()}
-
-            {/* Card 3: USTEC */}
-            {(() => {
-              const ustec = symbols.find(s => s.id === 'USTEC') || {
-                id: 'USTEC',
-                name: 'USTEC',
-                fullName: 'US Tech 100',
-                category: 'Indices' as const,
-                bid: 29371.54,
-                ask: 29373.00,
-                spread: 1.5,
-                changePercent: -0.81,
-                high24h: 29500,
-                low24h: 29100,
-                digits: 2,
-                sparkline: [],
-                contractSize: 1,
-              };
-              return (
-                <TouchableOpacity
-                  style={styles.instrumentCard}
-                  onPress={() => onSelectInstrument(ustec)}
-                  activeOpacity={0.8}
-                >
-                  <Text style={styles.cardSymbolTitle}>USTEC</Text>
-                  <View style={styles.cardIconWrapper}>{renderUstecIcon()}</View>
-                  <Text style={styles.cardPriceText}>{ustec.bid.toFixed(2)}</Text>
-                  <View
-                    style={[
-                      styles.changeBadge,
-                      { backgroundColor: ustec.changePercent < 0 ? THEME.colors.sellRedBg : THEME.colors.buyGreenBg },
-                    ]}
-                  >
-                    <Text
-                      style={[
-                        styles.changeBadgeText,
-                        { color: ustec.changePercent < 0 ? THEME.colors.sellRed : THEME.colors.buyGreen },
-                      ]}
-                    >
-                      {ustec.changePercent < 0 ? '↓ ' : '↑ '}
-                      {ustec.changePercent.toFixed(2)}%
-                    </Text>
-                  </View>
-                </TouchableOpacity>
-              );
-            })()}
+                    {item.changePercent < 0 ? '↓ ' : '↑ '}
+                    {item.changePercent.toFixed(2)}%
+                  </Text>
+                </View>
+              </TouchableOpacity>
+            ))}
           </ScrollView>
         </View>
       ) : activeOrderTab === 'open' && positions.length > 0 ? (

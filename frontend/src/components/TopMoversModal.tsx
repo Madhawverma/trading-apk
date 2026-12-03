@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import {
   View,
   Text,
@@ -6,12 +6,13 @@ import {
   TouchableOpacity,
   ScrollView,
   Modal,
-  SafeAreaView,
   StatusBar,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import Svg, { Path, Line } from 'react-native-svg';
 import { CurrencyIcon } from './CurrencyIcon';
+import { useTrading } from '../context/TradingContext';
 
 interface TopMoverInstrument {
   id: string;
@@ -138,54 +139,57 @@ export const TopMoversModal: React.FC<TopMoversModalProps> = ({
   onClose,
   onSelectInstrument,
 }) => {
-  // Live fluctuating prices state
-  const [prices, setPrices] = useState<Record<string, number>>(() => {
-    const initial: Record<string, number> = {};
-    CATEGORIES_DATA.forEach(cat => {
-      cat.items.forEach(item => {
-        initial[item.id] = item.basePrice;
-      });
+  const { symbols, recentPriceUpdate } = useTrading();
+
+  const dynamicCategories: CategorySection[] = useMemo(() => {
+    if (!symbols || symbols.length === 0) return CATEGORIES_DATA;
+
+    const toItem = (sym: any, v: number): TopMoverInstrument => ({
+      id: `live-${sym.id}`,
+      symbol: sym.name,
+      cleanSymbol: sym.id,
+      basePrice: sym.bid,
+      decimals: sym.digits,
+      changePercent: sym.changePercent,
+      sparklineVariant: v,
     });
-    return initial;
-  });
 
-  const [flashingItem, setFlashingItem] = useState<{ id: string; isUp: boolean } | null>(null);
+    // ALL (Top absolute movers)
+    const sortedAll = [...symbols].sort((a, b) => Math.abs(b.changePercent) - Math.abs(a.changePercent));
+    const allItems = sortedAll.slice(0, 6).map((s, idx) => toItem(s, (idx % 4) + 1));
 
-  // Periodic price live update tick simulation (1600ms)
-  useEffect(() => {
-    if (!visible) return;
+    // MAJORS (Forex)
+    const forexItems = symbols
+      .filter(s => s.category === 'Forex')
+      .slice(0, 6)
+      .map((s, idx) => toItem(s, (idx % 4) + 1));
 
-    const interval = setInterval(() => {
-      // Pick 1-2 random items across all categories to tick
-      const allItems: TopMoverInstrument[] = [];
-      CATEGORIES_DATA.forEach(c => allItems.push(...c.items));
+    // METALS
+    const metalItems = symbols
+      .filter(s => s.category === 'Metals')
+      .slice(0, 6)
+      .map((s, idx) => toItem(s, (idx % 4) + 1));
 
-      const randomIndex = Math.floor(Math.random() * allItems.length);
-      const target = allItems[randomIndex];
-      if (!target) return;
+    // CRYPTO
+    const cryptoItems = symbols
+      .filter(s => s.category === 'Crypto')
+      .slice(0, 6)
+      .map((s, idx) => toItem(s, (idx % 4) + 1));
 
-      const isUp = Math.random() > 0.55;
-      const variationFactor = (Math.random() * 0.0004 + 0.0001) * (isUp ? 1 : -1);
+    // INDICES
+    const indicesItems = symbols
+      .filter(s => s.category === 'Indices')
+      .slice(0, 6)
+      .map((s, idx) => toItem(s, (idx % 4) + 1));
 
-      setPrices(prev => {
-        const currentPrice = prev[target.id] || target.basePrice;
-        const newPrice = Math.max(0.00001, currentPrice * (1 + variationFactor));
-        return {
-          ...prev,
-          [target.id]: newPrice,
-        };
-      });
-
-      setFlashingItem({ id: target.id, isUp });
-      const timer = setTimeout(() => {
-        setFlashingItem(null);
-      }, 700);
-
-      return () => clearTimeout(timer);
-    }, 1600);
-
-    return () => clearInterval(interval);
-  }, [visible]);
+    return [
+      { title: 'ALL', items: allItems.length > 0 ? allItems : CATEGORIES_DATA[0].items },
+      { title: 'MAJORS', items: forexItems.length > 0 ? forexItems : CATEGORIES_DATA[1].items },
+      { title: 'METALS', items: metalItems.length > 0 ? metalItems : CATEGORIES_DATA[2].items },
+      { title: 'CRYPTO', items: cryptoItems.length > 0 ? cryptoItems : CATEGORIES_DATA[3].items },
+      { title: 'INDICES', items: indicesItems.length > 0 ? indicesItems : CATEGORIES_DATA[4].items },
+    ];
+  }, [symbols]);
 
   const handleCardPress = (item: TopMoverInstrument) => {
     onClose();
@@ -197,7 +201,7 @@ export const TopMoversModal: React.FC<TopMoversModalProps> = ({
   return (
     <Modal visible={visible} animationType="slide" transparent={false} onRequestClose={onClose}>
       <SafeAreaView style={styles.safeArea}>
-        <StatusBar barStyle="dark-content" backgroundColor="#FFFFFF" />
+        <StatusBar barStyle="dark-content" />
 
         {/* Top Header */}
         <View style={styles.headerRow}>
@@ -226,7 +230,7 @@ export const TopMoversModal: React.FC<TopMoversModalProps> = ({
           contentContainerStyle={styles.scrollContent}
           showsVerticalScrollIndicator={false}
         >
-          {CATEGORIES_DATA.map(section => (
+          {dynamicCategories.map(section => (
             <View key={section.title} style={styles.sectionContainer}>
               <Text style={styles.sectionTitle}>{section.title}</Text>
               <ScrollView
@@ -235,18 +239,16 @@ export const TopMoversModal: React.FC<TopMoversModalProps> = ({
                 contentContainerStyle={styles.categoryScroll}
               >
                 {section.items.map(item => {
-                  const currentPrice = prices[item.id] !== undefined ? prices[item.id] : item.basePrice;
-                  const isCurrentFlashing = flashingItem?.id === item.id;
-                  const formattedPrice = currentPrice.toFixed(item.decimals);
+                  const tickDirection = recentPriceUpdate[item.cleanSymbol];
+                  const formattedPrice = item.basePrice.toFixed(item.decimals);
 
                   return (
                     <TouchableOpacity
                       key={item.id}
                       style={[
                         styles.card,
-                        isCurrentFlashing && {
-                          borderColor: flashingItem?.isUp ? '#10B981' : '#EF4444',
-                        },
+                        tickDirection === 'up' && { borderColor: '#10B981' },
+                        tickDirection === 'down' && { borderColor: '#EF4444' },
                       ]}
                       onPress={() => handleCardPress(item)}
                       activeOpacity={0.8}
@@ -265,12 +267,12 @@ export const TopMoversModal: React.FC<TopMoversModalProps> = ({
                       </View>
 
                       {/* Live Price */}
+                      {/* Live Price */}
                       <Text
                         style={[
                           styles.priceText,
-                          isCurrentFlashing && {
-                            color: flashingItem?.isUp ? '#10B981' : '#E53935',
-                          },
+                          tickDirection === 'up' && { color: '#10B981' },
+                          tickDirection === 'down' && { color: '#E53935' },
                         ]}
                         numberOfLines={1}
                       >
@@ -279,9 +281,19 @@ export const TopMoversModal: React.FC<TopMoversModalProps> = ({
 
                       {/* Percentage Change */}
                       <View style={styles.changeRow}>
-                        <Ionicons name="arrow-down" size={11} color="#E53935" style={{ marginRight: 2 }} />
-                        <Text style={styles.changeText}>
-                          {Math.abs(item.changePercent).toFixed(2)}%
+                        <Ionicons
+                          name={item.changePercent >= 0 ? 'arrow-up' : 'arrow-down'}
+                          size={11}
+                          color={item.changePercent >= 0 ? '#10B981' : '#E53935'}
+                          style={{ marginRight: 2 }}
+                        />
+                        <Text
+                          style={[
+                            styles.changeText,
+                            item.changePercent >= 0 && { color: '#10B981' },
+                          ]}
+                        >
+                          {item.changePercent >= 0 ? '+' : ''}{item.changePercent.toFixed(2)}%
                         </Text>
                       </View>
                     </TouchableOpacity>

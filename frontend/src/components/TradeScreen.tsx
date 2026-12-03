@@ -374,7 +374,7 @@ const CATEGORIES = [
 ];
 
 export const TradeScreen: React.FC<TradeScreenProps> = ({ onSelectInstrument }) => {
-  const { account } = useTrading();
+  const { account, symbols } = useTrading();
   const [activeCategory, setActiveCategory] = useState('Favorites');
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
@@ -492,7 +492,47 @@ export const TradeScreen: React.FC<TradeScreenProps> = ({ onSelectInstrument }) 
   };
 
   // Filter instruments based on active category
-  const filtered = TRADE_INSTRUMENTS.filter(inst => {
+  const seenIds = new Set<string>();
+  const liveInstruments = TRADE_INSTRUMENTS.reduce<InstrumentItem[]>((acc, inst) => {
+    const cleanId = inst.id.toUpperCase().replace('/', '');
+    const live = symbols.find(
+      s => s.id.toUpperCase() === cleanId || s.name.toUpperCase() === inst.symbol.toUpperCase()
+    );
+    if (!live) return acc;
+    seenIds.add(live.id.toUpperCase());
+    acc.push({
+      ...inst,
+      price: live.bid,
+      changePercent: live.changePercent,
+      isUp: live.changePercent >= 0,
+    });
+    return acc;
+  }, []);
+
+  for (const s of symbols) {
+    if (seenIds.has(s.id.toUpperCase())) continue;
+    const mappedCategory: InstrumentItem['category'] =
+      s.category === 'Forex' ? 'Majors' :
+      s.category === 'Crypto' ? 'Crypto' :
+      s.category === 'Metals' ? 'Metals' :
+      s.category === 'Indices' ? 'Indices' :
+      s.category === 'Stocks' ? 'Stocks' : 'Majors';
+    liveInstruments.push({
+      id: s.id,
+      symbol: s.name,
+      name: s.fullName,
+      price: s.bid,
+      digits: s.digits,
+      changePercent: s.changePercent,
+      isUp: s.changePercent >= 0,
+      category: mappedCategory,
+      isMostTraded: true,
+      isTopMover: Math.abs(s.changePercent) >= 0.5,
+      trend: s.sparkline.length > 0 ? s.sparkline : [s.bid],
+    });
+  }
+
+  const filtered = liveInstruments.filter(inst => {
     const matchesSearch =
       inst.symbol.toLowerCase().includes(searchQuery.toLowerCase()) ||
       inst.name.toLowerCase().includes(searchQuery.toLowerCase());
@@ -665,6 +705,10 @@ export const TradeScreen: React.FC<TradeScreenProps> = ({ onSelectInstrument }) 
         renderItem={renderItem}
         contentContainerStyle={styles.listContent}
         showsVerticalScrollIndicator={false}
+        initialNumToRender={15}
+        maxToRenderPerBatch={15}
+        windowSize={5}
+        removeClippedSubviews
       />
     </View>
   );

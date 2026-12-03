@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import {
   View,
   Text,
@@ -7,8 +7,8 @@ import {
   ScrollView,
   Modal,
   Dimensions,
-  SafeAreaView,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import Svg, {
   Path,
@@ -730,6 +730,25 @@ export const InsightsScreen: React.FC<InsightsScreenProps> = ({ onSelectInstrume
   const [showTradingSignalsModal, setShowTradingSignalsModal] = useState(false);
   const [showNewsModal, setShowNewsModal] = useState(false);
 
+  const dynamicMovers: MoverItem[] = useMemo(() => {
+    if (!symbols || symbols.length === 0) return MOVERS_DATA;
+    return symbols.slice(0, 8).map(s => {
+      const isUp = s.changePercent >= 0;
+      return {
+        id: s.id,
+        symbol: s.name,
+        name: s.fullName,
+        price: s.bid.toFixed(s.digits),
+        change: `${isUp ? '↑' : '↓'} ${Math.abs(s.changePercent).toFixed(2)}%`,
+        digits: s.digits,
+        high24h: s.high24h.toFixed(s.digits),
+        low24h: s.low24h.toFixed(s.digits),
+        spread: s.spread.toFixed(1),
+        trend: s.sparkline && s.sparkline.length > 0 ? s.sparkline.slice(-6) : [0.5, 0.6, 0.7],
+      };
+    });
+  }, [symbols]);
+
   const handleOpenNewsDetail = (item: FullNewsItem) => {
     const newsItem: NewsItem = {
       id: item.id,
@@ -1204,7 +1223,7 @@ export const InsightsScreen: React.FC<InsightsScreenProps> = ({ onSelectInstrume
         showsHorizontalScrollIndicator={false}
         contentContainerStyle={styles.topMoversScroll}
       >
-        {MOVERS_DATA.map((mover, idx) => (
+        {dynamicMovers.map((mover, idx) => (
           <TouchableOpacity
             key={mover.id}
             style={styles.moverCard}

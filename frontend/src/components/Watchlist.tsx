@@ -26,7 +26,7 @@ export const Watchlist: React.FC<WatchlistProps> = ({
   onSelectSymbolForTrade,
   onOpenChart,
 }) => {
-  const { symbols, recentPriceUpdate, setSelectedSymbol } = useTrading();
+  const { symbols, recentPriceUpdate, setSelectedSymbol, isFmpLive, refreshMarketData } = useTrading();
   const [selectedCategory, setSelectedCategory] = useState<MarketCategory>('All');
   const [searchQuery, setSearchQuery] = useState('');
 
@@ -166,6 +166,24 @@ export const Watchlist: React.FC<WatchlistProps> = ({
             <Ionicons name="close-circle" size={18} color={THEME.colors.textMuted} />
           </TouchableOpacity>
         )}
+      </View>
+
+      {/* Live Market Feed Status Bar */}
+      <View style={styles.liveStatusRow}>
+        <View style={styles.liveIndicator}>
+          <View style={[styles.liveDot, isFmpLive && styles.liveDotActive]} />
+          <Text style={styles.liveText}>
+            {isFmpLive ? 'FMP Real-Time Live Feed' : 'Connecting Live Market Feed...'}
+          </Text>
+        </View>
+        <TouchableOpacity
+          style={styles.refreshBtn}
+          activeOpacity={0.7}
+          onPress={() => refreshMarketData()}
+        >
+          <Ionicons name="refresh" size={12} color={THEME.colors.textMuted} />
+          <Text style={styles.refreshText}>Sync</Text>
+        </TouchableOpacity>
       </View>
 
       {/* Category Tabs */}
@@ -362,5 +380,45 @@ const styles = StyleSheet.create({
   flashDown: {
     backgroundColor: 'rgba(255, 75, 85, 0.25)',
     borderColor: THEME.colors.sellRed,
+  },
+  liveStatusRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginBottom: 10,
+    paddingHorizontal: 4,
+  },
+  liveIndicator: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  liveDot: {
+    width: 7,
+    height: 7,
+    borderRadius: 3.5,
+    backgroundColor: '#94A3B8',
+    marginRight: 6,
+  },
+  liveDotActive: {
+    backgroundColor: '#10B981',
+  },
+  liveText: {
+    fontSize: 11,
+    color: THEME.colors.textMuted,
+    fontWeight: '500',
+  },
+  refreshBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    paddingHorizontal: 8,
+    paddingVertical: 3,
+    borderRadius: 10,
+    backgroundColor: THEME.colors.surfaceLight,
+  },
+  refreshText: {
+    fontSize: 11,
+    color: THEME.colors.textMuted,
+    fontWeight: '600',
   },
 });
