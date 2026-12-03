@@ -3,6 +3,21 @@ import { SymbolData, Position, ClosedOrder, TradingAccount, OrderType } from '..
 
 const INITIAL_SYMBOLS: SymbolData[] = [
   {
+    id: 'XAGEUR',
+    name: 'Silver vs Euro',
+    fullName: 'Silver vs Euro',
+    category: 'Metals',
+    bid: 49.761,
+    ask: 49.801,
+    spread: 0.03,
+    changePercent: -0.84,
+    high24h: 50.310,
+    low24h: 49.620,
+    digits: 3,
+    sparkline: [50.15, 50.28, 49.95, 49.82, 49.761],
+    contractSize: 5000,
+  },
+  {
     id: 'XAUUSD',
     name: 'XAU/USD',
     fullName: 'Gold vs US Dollar',

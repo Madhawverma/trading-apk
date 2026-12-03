@@ -46,6 +46,20 @@ interface InstrumentItem {
 const TRADE_INSTRUMENTS: InstrumentItem[] = [
   // CRYPTO & METALS (Favorites)
   {
+    id: 'XAGEUR',
+    symbol: 'XAG/EUR',
+    name: 'Silver vs Euro',
+    price: 49.761,
+    changePercent: -0.84,
+    digits: 3,
+    category: 'Metals',
+    isFavorite: true,
+    isMostTraded: true,
+    isTopMover: true,
+    isUp: false,
+    trend: [0.85, 0.72, 0.55, 0.45, 0.38, 0.3, 0.28],
+  },
+  {
     id: 'BTC',
     symbol: 'BTC',
     name: 'Bitcoin vs US Dollar',

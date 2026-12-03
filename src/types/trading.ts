@@ -1,4 +1,4 @@
-export type MarketCategory = 'All' | 'Forex' | 'Crypto' | 'Metals' | 'Indices';
+export type MarketCategory = 'All' | 'Forex' | 'Crypto' | 'Metals' | 'Indices' | 'Stocks' | 'Energies' | 'Exotic' | 'Minors';
 
 export interface SymbolData {
   id: string;

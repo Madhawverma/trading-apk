@@ -1208,7 +1208,13 @@ export const InsightsScreen: React.FC<InsightsScreenProps> = ({ onSelectInstrume
           <TouchableOpacity
             key={mover.id}
             style={styles.moverCard}
-            onPress={() => setSelectedMover(mover)}
+            onPress={() => {
+              if (onSelectInstrument) {
+                onSelectInstrument(mover.symbol || mover.id);
+              } else {
+                setSelectedMover(mover);
+              }
+            }}
             activeOpacity={0.8}
           >
             <View style={styles.moverHeader}>

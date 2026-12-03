@@ -190,7 +190,7 @@ export const TopMoversModal: React.FC<TopMoversModalProps> = ({
   const handleCardPress = (item: TopMoverInstrument) => {
     onClose();
     if (onSelectInstrument) {
-      onSelectInstrument(item.cleanSymbol);
+      onSelectInstrument(item.symbol || item.cleanSymbol);
     }
   };
 
